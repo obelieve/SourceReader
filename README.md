@@ -34,3 +34,14 @@ java -cp build/classes:build/check reader.Check
 - 导入时复制源码到 `~/.source-reader/`。切换原仓库分支后需重新导入。移除模块会保留磁盘快照。
 - 不自动解析 Maven 或 Gradle 依赖。缺失依赖或同名类可能影响引用搜索与跳转。
 - 建议使用独立阅读项目，避免与业务工程的同名类冲突。
+
+## JetBrains Marketplace 发布
+
+首次上架前，确认 resources/META-INF/plugin.xml 中的插件 ID、版本、发布者（当前占位名 Local Tools）和介绍。使用自己的 JetBrains Marketplace 账号在网页提交首个 ZIP，按页面要求填写许可和发布者信息。发布后保持插件 ID 不变。
+
+后续更新使用 [Marketplace 上传 API](https://plugins.jetbrains.com/docs/marketplace/plugin-upload.html)。
+
+1. 在 Marketplace 个人资料的 My Tokens 创建令牌，在 GitHub 仓库 Settings → Secrets and variables → Actions 添加仓库密钥 `PUBLISH_TOKEN`。不要把令牌写进代码。
+2. 更新 plugin.xml 版本并构建、测试。例如版本 `1.0.1` 对应 GitHub Release 标签 `v1.0.1`，将 `SourceReader.zip` 作为附件上传到该 Release。
+3. 在 GitHub Actions → Publish to JetBrains Marketplace → Run workflow 选择受信任的 main 分支，输入不带 v 的版本号。默认 beta 为自定义测试渠道，stable 省略 channel 参数，提交到默认正式渠道。推送代码不会自动发布。
+4. 本地可运行 `bash publish.sh beta 1.0.1 --check` 校验 ZIP 的 ID 和版本，不会联网。实际上传还需要 Marketplace 账号具有插件更新权限。

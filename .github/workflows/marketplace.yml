@@ -1,0 +1,34 @@
+name: Publish to JetBrains Marketplace
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Plugin version matching the GitHub Release tag v<version>
+        required: true
+        type: string
+      channel:
+        description: Marketplace channel
+        required: true
+        type: choice
+        default: beta
+        options: [beta, stable]
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ inputs.version }}
+      CHANNEL: ${{ inputs.channel }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Download the release ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download "v$VERSION" --pattern SourceReader.zip --repo "$GITHUB_REPOSITORY"
+      - name: Verify and publish
+        env:
+          PUBLISH_TOKEN: ${{ secrets.PUBLISH_TOKEN }}
+        run: bash publish.sh "$CHANNEL" "$VERSION"
