@@ -25,7 +25,7 @@ public final class Add extends AnAction {
             + "-" + UUID.randomUUID().toString().substring(0,8);
         Path dir = HOME.resolve(name);
         Snapshot snapshot = new Snapshot(dir.resolve("src"));
-        new Task.Backgroundable(project,"SourceReader · 导入源码",true) {
+        new Task.Backgroundable(project,"SourceReaderPlugin · 导入源码",true) {
             public void run(ProgressIndicator indicator) {
                 try {
                     Files.createDirectories(HOME);
@@ -37,7 +37,7 @@ public final class Add extends AnAction {
                 } catch (java.io.IOException ex) { throw new RuntimeException(ex.getMessage(),ex); }
             }
             public void onThrowable(Throwable t) {
-                Messages.showErrorDialog(project,String.valueOf(t.getMessage()),"SourceReader");
+                Messages.showErrorDialog(project,String.valueOf(t.getMessage()),"SourceReaderPlugin");
             }
             public void onSuccess() {
                 if (project.isDisposed()) return;
@@ -57,7 +57,7 @@ public final class Add extends AnAction {
                     });
                 } catch (RuntimeException ex) { onThrowable(ex); return; }
                 Messages.showInfoMessage(project,"已添加 " + snapshot.count + " 个文件。切换到 Project 视图，等待索引完成。\n"
-                    + name + "\n源码快照保存在 " + dir,"SourceReader");
+                    + name + "\n源码快照保存在 " + dir,"SourceReaderPlugin");
             }
         }.queue();
     }

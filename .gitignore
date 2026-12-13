@@ -2,5 +2,5 @@
 .idea/
 *.iml
 /build/
-/SourceReader.zip
+/SourceReaderPlugin.zip
 *.class
