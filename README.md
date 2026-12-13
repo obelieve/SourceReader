@@ -1,4 +1,4 @@
-# Source Reader 源码阅读插件
+# SourceReader 源码阅读插件
 
 在 IntelliJ IDEA 或 Android Studio 的现有项目中，将 Java、Kotlin 源码目录、源码 JAR 或 ZIP 导入为独立模块，方便在 Project 范围内搜索和阅读。无需构建被阅读的工程。
 
@@ -6,9 +6,9 @@
 
 1. 按下方步骤生成 `SourceReader.zip`。
 2. 打开 Settings → Plugins → 齿轮菜单 → Install Plugin from Disk，选择 ZIP，按提示重启。
-3. 打开一个项目，在 Tools → Source Reader → 添加源码目录或 Sources JAR 中选择输入。
+3. 打开一个项目，在 Tools → SourceReader → 添加源码目录或 Sources JAR 中选择输入。
 4. 在 Project 视图展开 Reader 开头的模块，等待 IDE 索引完成。
-5. 如需解除关联，使用 Tools → Source Reader → 移除阅读模块。
+5. 如需解除关联，使用 Tools → SourceReader → 移除阅读模块。
 
 ## 构建与测试
 

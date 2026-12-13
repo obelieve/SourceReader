@@ -1,13 +1,13 @@
 <idea-plugin>
   <id>local.reader.sources</id>
-  <name>Source Reader</name>
+  <name>SourceReader</name>
   <vendor>Local Tools</vendor>
   <version>1.0.0</version>
   <idea-version since-build="231"/>
   <depends>com.intellij.modules.java</depends>
   <description>Import Java and Kotlin source snapshots as searchable project modules.</description>
   <actions>
-    <group id="LocalReader.Menu" text="Source Reader" popup="true">
+    <group id="LocalReader.Menu" text="SourceReader" popup="true">
       <add-to-group group-id="ToolsMenu" anchor="last"/>
       <action id="LocalReader.Add" class="reader.Add" text="添加源码目录或 Sources JAR…"/>
       <action id="LocalReader.Remove" class="reader.Remove" text="移除阅读模块…"/>
