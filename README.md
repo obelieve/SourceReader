@@ -1,47 +1,51 @@
-# SourceReaderPlugin 源码阅读插件
+# SourceReaderPlugin
 
-在 IntelliJ IDEA 或 Android Studio 的现有项目中，将 Java、Kotlin 源码目录、源码 JAR 或 ZIP 导入为独立模块，方便在 Project 范围内搜索和阅读。无需构建被阅读的工程。
+**English** | [简体中文](./README.zh-CN.md)
 
-## 安装与使用
+Import Java and Kotlin source folders, source JARs, or ZIP archives into an existing IntelliJ IDEA or Android Studio project. Each import creates a separate module you can search within the **Project** scope without building the original project.
 
-1. 按下方步骤生成 `SourceReaderPlugin.zip`。
-2. 打开 Settings → Plugins → 齿轮菜单 → Install Plugin from Disk，选择 ZIP，按提示重启。
-3. 打开一个项目，在 Tools → SourceReaderPlugin → 添加源码目录或 Sources JAR 中选择输入。
-4. 在 Project 视图展开 Reader 开头的模块，等待 IDE 索引完成。
-5. 如需解除关联，使用 Tools → SourceReaderPlugin → 移除阅读模块。
+## Installation and usage
 
-## 构建与测试
+1. Build `SourceReaderPlugin.zip` using the instructions below.
+2. Go to **Settings → Plugins → ⚙ → Install Plugin from Disk**, select the ZIP, and restart the IDE if prompted.
+3. Open a project and choose **Tools → SourceReaderPlugin → 添加源码目录或 Sources JAR** (Add source folder or sources JAR). Select a folder or archive.
+4. In the **Project** view, expand the module whose name starts with `Reader-`. Wait for indexing to finish before searching for usages.
+5. To detach a module, choose **Tools → SourceReaderPlugin → 移除阅读模块** (Remove reader module).
 
-需要 JDK 17 或更高版本、Bash、zip 和本地 IDE。默认使用 macOS 的 Android Studio。
+## Build and test
+
+You need JDK 17 or later, Bash, zip, and a local IDE installation. Run one of the following commands from the repository root.
 
 ```bash
+# Default Android Studio installation on macOS
 bash build.sh
-# 使用其他安装路径时，传入包含 Contents/lib 的应用目录
+
+# Alternatively, specify an application directory containing Contents/lib
 bash build.sh "/Applications/IntelliJ IDEA CE.app"
 ```
 
-任选上面一条构建命令后，运行独立测试。
+Run the standalone tests after building.
 
 ```bash
 javac -cp build/classes -d build/check Check.java
 java -cp build/classes:build/check reader.Check
 ```
 
-测试覆盖本地源码根识别、源码包导入和越界路径拒绝。IDE 中的菜单和导航需另行验证。
+The tests cover source root detection, archive imports, and rejection of paths outside the destination directory. Verify menus and code navigation separately in the IDE.
 
-## 使用限制
+## Limitations
 
-- 导入时复制源码到 `~/.source-reader/`。切换原仓库分支后需重新导入。移除模块会保留磁盘快照。
-- 不自动解析 Maven 或 Gradle 依赖。缺失依赖或同名类可能影响引用搜索与跳转。
-- 建议使用独立阅读项目，避免与业务工程的同名类冲突。
+- Each import copies the source files to `~/.source-reader/`. Reimport after switching branches in the original repository. Removing a module leaves its snapshot on disk.
+- The plugin does not resolve Maven or Gradle dependencies. Missing dependencies and duplicate class names can affect Find Usages and navigation.
+- Use a dedicated reading project to avoid conflicts with classes in your application.
 
-## JetBrains Marketplace 发布
+## Publishing to JetBrains Marketplace
 
-首次上架前，确认 resources/META-INF/plugin.xml 中的插件 ID、版本、发布者（当前占位名 Local Tools）和介绍。使用自己的 JetBrains Marketplace 账号在网页提交首个 ZIP，按页面要求填写许可和发布者信息。发布后保持插件 ID 不变。
+Before the first release, review the plugin ID, version, vendor (currently the placeholder `Local Tools`), and description in `resources/META-INF/plugin.xml`. Submit the first ZIP through the JetBrains Marketplace website and provide the requested license and vendor details. Keep the plugin ID unchanged after publication.
 
-后续更新使用 [Marketplace 上传 API](https://plugins.jetbrains.com/docs/marketplace/plugin-upload.html)。
+Subsequent releases use the [Marketplace upload API](https://plugins.jetbrains.com/docs/marketplace/plugin-upload.html).
 
-1. 在 Marketplace 个人资料的 My Tokens 创建令牌，在 GitHub 仓库 Settings → Secrets and variables → Actions 添加仓库密钥 `PUBLISH_TOKEN`。不要把令牌写进代码。
-2. 更新 plugin.xml 版本并构建、测试。例如版本 `1.0.1` 对应 GitHub Release 标签 `v1.0.1`，将 `SourceReaderPlugin.zip` 作为附件上传到该 Release。
-3. 在 GitHub Actions → Publish to JetBrains Marketplace → Run workflow 选择受信任的 main 分支，输入不带 v 的版本号。默认 beta 为自定义测试渠道，stable 省略 channel 参数，提交到默认正式渠道。推送代码不会自动发布。
-4. 本地可运行 `bash publish.sh beta 1.0.1 --check` 校验 ZIP 的 ID 和版本，不会联网。实际上传还需要 Marketplace 账号具有插件更新权限。
+1. Create a token under **My Tokens** in your Marketplace profile. In your GitHub repository, go to **Settings → Secrets and variables → Actions** and add a repository secret named `PUBLISH_TOKEN`. Keep the token out of source control.
+2. Update the version in `plugin.xml`, then build and test the plugin. For version `1.0.1`, create a GitHub Release tagged `v1.0.1` and attach `SourceReaderPlugin.zip`.
+3. Open **GitHub Actions → Publish to JetBrains Marketplace → Run workflow**. Select the trusted `main` branch and enter the version without the leading `v`. The workflow defaults to the custom `beta` channel. Select `stable` to omit the channel parameter and publish to the default release channel. Pushing commits does not trigger publication.
+4. Run `bash publish.sh beta 1.0.1 --check` to verify the ZIP's plugin ID and version offline. Uploading requires a Marketplace account with permission to update the plugin.
