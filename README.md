@@ -1,40 +1,38 @@
-# SourceReaderPlugin
+# SourceReaderPlugin 源码阅读插件
 
-**English** | [简体中文](./README.zh-CN.md)
+[English](./README.en.md) | **简体中文**
 
-Import Java and Kotlin source folders, source JARs, or ZIP archives into an existing IntelliJ IDEA or Android Studio project. Each import creates a separate module you can search within the **Project** scope without building the original project.
+在 IntelliJ IDEA 或 Android Studio 的现有项目中，将 Java、Kotlin 源码目录、源码 JAR 或 ZIP 导入为独立模块，方便在 Project 范围内搜索和阅读。无需构建被阅读的工程。
 
-## Installation and usage
+## 安装与使用
 
-1. Build `SourceReaderPlugin.zip` using the instructions below.
-2. Go to **Settings → Plugins → ⚙ → Install Plugin from Disk**, select the ZIP, and restart the IDE if prompted.
-3. Open a project and choose **Tools → SourceReaderPlugin → 添加源码目录或 Sources JAR** (Add source folder or sources JAR). Select a folder or archive.
-4. In the **Project** view, expand the module whose name starts with `Reader-`. Wait for indexing to finish before searching for usages.
-5. To detach a module, choose **Tools → SourceReaderPlugin → 移除阅读模块** (Remove reader module).
+1. 按下方步骤生成 `SourceReaderPlugin.zip`。
+2. 打开 Settings → Plugins → 齿轮菜单 → Install Plugin from Disk，选择 ZIP，按提示重启。
+3. 打开一个项目，在 Tools → SourceReaderPlugin → 添加源码目录或 Sources JAR 中选择输入。
+4. 在 Project 视图展开 Reader 开头的模块，等待 IDE 索引完成。
+5. 如需解除关联，使用 Tools → SourceReaderPlugin → 移除阅读模块。
 
-## Build and test
+## 构建与测试
 
-You need JDK 17 or later, Bash, zip, and a local IDE installation. Run one of the following commands from the repository root.
+需要 JDK 17 或更高版本、Bash、zip 和本地 IDE。默认使用 macOS 的 Android Studio。
 
 ```bash
-# Default Android Studio installation on macOS
 bash build.sh
-
-# Alternatively, specify an application directory containing Contents/lib
+# 使用其他安装路径时，传入包含 Contents/lib 的应用目录
 bash build.sh "/Applications/IntelliJ IDEA CE.app"
 ```
 
-Run the standalone tests after building.
+任选上面一条构建命令后，运行独立测试。
 
 ```bash
 javac -cp build/classes -d build/check Check.java
 java -cp build/classes:build/check reader.Check
 ```
 
-The tests cover source root detection, archive imports, and rejection of paths outside the destination directory. Verify menus and code navigation separately in the IDE.
+测试覆盖本地源码根识别、源码包导入和越界路径拒绝。IDE 中的菜单和导航需另行验证。
 
-## Limitations
+## 使用限制
 
-- Each import copies the source files to `~/.source-reader/`. Reimport after switching branches in the original repository. Removing a module leaves its snapshot on disk.
-- The plugin does not resolve Maven or Gradle dependencies. Missing dependencies and duplicate class names can affect Find Usages and navigation.
-- Use a dedicated reading project to avoid conflicts with classes in your application.
+- 导入时复制源码到 `~/.source-reader/`。切换原仓库分支后需重新导入。移除模块会保留磁盘快照。
+- 不自动解析 Maven 或 Gradle 依赖。缺失依赖或同名类可能影响引用搜索与跳转。
+- 建议使用独立阅读项目，避免与业务工程的同名类冲突。
