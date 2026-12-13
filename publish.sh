@@ -10,8 +10,8 @@ case "$channel" in
 esac
 xml_id=$(python3 - "$version" <<'PY'
 import io,sys,zipfile,xml.etree.ElementTree as ET
-with zipfile.ZipFile('SourceReaderPlugin.zip') as archive:
-    with zipfile.ZipFile(io.BytesIO(archive.read('SourceReaderPlugin/lib/source-reader.jar'))) as jar:
+with zipfile.ZipFile('SourceReader.zip') as archive:
+    with zipfile.ZipFile(io.BytesIO(archive.read('SourceReader/lib/source-reader.jar'))) as jar:
         plugin=ET.fromstring(jar.read('META-INF/plugin.xml'))
 if plugin.findtext('id')!='local.reader.sources' or plugin.findtext('version')!=sys.argv[1]:
     sys.exit('Unexpected plugin ID or version')
@@ -23,4 +23,4 @@ if [[ ${3:-} == --check ]]; then exit 0; fi
 : "${PUBLISH_TOKEN:?Missing Marketplace token}"
 curl --fail-with-body --silent --show-error \
   -H "Authorization: Bearer $PUBLISH_TOKEN" -F "xmlId=$xml_id" \
-  -F file=@SourceReaderPlugin.zip ${args[@]+"${args[@]}"} https://plugins.jetbrains.com/api/updates/upload
+  -F file=@SourceReader.zip ${args[@]+"${args[@]}"} https://plugins.jetbrains.com/api/updates/upload

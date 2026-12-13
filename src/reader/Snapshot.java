@@ -12,7 +12,7 @@ final class Snapshot {
     final Set<Path> roots = new TreeSet<>();
     int count;
     long bytes;
-    static final Set<String> skip = Set.of("node_modules",".git",".gradle",".idea",".repo",".source-reader","GlideReader","SourceReaderPlugin");
+    static final Set<String> skip = Set.of("node_modules",".git",".gradle",".idea",".repo",".source-reader","GlideReader","SourceReader");
     static final Pattern pkg = Pattern.compile("(?m)^\\s*package\\s+([\\w.$]+)");
     Snapshot(Path base) { this.base = base; }
 

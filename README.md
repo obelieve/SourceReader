@@ -1,4 +1,4 @@
-# SourceReaderPlugin 源码阅读插件
+# SourceReader 源码阅读插件
 
 [English](./README.en.md) | **简体中文**
 
@@ -6,11 +6,11 @@
 
 ## 安装与使用
 
-1. 按下方步骤生成 `SourceReaderPlugin.zip`。
+1. 按下方步骤生成 `SourceReader.zip`。
 2. 打开 Settings → Plugins → 齿轮菜单 → Install Plugin from Disk，选择 ZIP，按提示重启。
-3. 打开一个项目，在 Tools → SourceReaderPlugin → 添加源码目录或 Sources JAR 中选择输入。
+3. 打开一个项目，在 Tools → SourceReader → 添加源码目录或 Sources JAR 中选择输入。
 4. 在 Project 视图展开 Reader 开头的模块，等待 IDE 索引完成。
-5. 如需解除关联，使用 Tools → SourceReaderPlugin → 移除阅读模块。
+5. 如需解除关联，使用 Tools → SourceReader → 移除阅读模块。
 
 ## 构建与测试
 
@@ -36,3 +36,7 @@ java -cp build/classes:build/check reader.Check
 - 导入时复制源码到 `~/.source-reader/`。切换原仓库分支后需重新导入。移除模块会保留磁盘快照。
 - 不自动解析 Maven 或 Gradle 依赖。缺失依赖或同名类可能影响引用搜索与跳转。
 - 建议使用独立阅读项目，避免与业务工程的同名类冲突。
+
+## 许可证
+
+本项目采用 [Apache License 2.0](./LICENSE)。

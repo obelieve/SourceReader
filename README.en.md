@@ -1,4 +1,4 @@
-# SourceReaderPlugin
+# SourceReader
 
 **English** | [简体中文](./README.md)
 
@@ -6,11 +6,11 @@ Import Java and Kotlin source folders, source JARs, or ZIP archives into an exis
 
 ## Installation and usage
 
-1. Build `SourceReaderPlugin.zip` using the instructions below.
+1. Build `SourceReader.zip` using the instructions below.
 2. Go to **Settings → Plugins → ⚙ → Install Plugin from Disk**, select the ZIP, and restart the IDE if prompted.
-3. Open a project and choose **Tools → SourceReaderPlugin → 添加源码目录或 Sources JAR** (Add source folder or sources JAR). Select a folder or archive.
+3. Open a project and choose **Tools → SourceReader → 添加源码目录或 Sources JAR** (Add source folder or sources JAR). Select a folder or archive.
 4. In the **Project** view, expand the module whose name starts with `Reader-`. Wait for indexing to finish before searching for usages.
-5. To detach a module, choose **Tools → SourceReaderPlugin → 移除阅读模块** (Remove reader module).
+5. To detach a module, choose **Tools → SourceReader → 移除阅读模块** (Remove reader module).
 
 ## Build and test
 
@@ -38,3 +38,7 @@ The tests cover source root detection, archive imports, and rejection of paths o
 - Each import copies the source files to `~/.source-reader/`. Reimport after switching branches in the original repository. Removing a module leaves its snapshot on disk.
 - The plugin does not resolve Maven or Gradle dependencies. Missing dependencies and duplicate class names can affect Find Usages and navigation.
 - Use a dedicated reading project to avoid conflicts with classes in your application.
+
+## License
+
+SourceReader is licensed under the [Apache License 2.0](./LICENSE).
