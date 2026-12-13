@@ -1,0 +1,56 @@
+name: Release SourceReader
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+concurrency:
+  group: source-reader-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate release tag
+        id: tag
+        run: bash release-tag.sh "$GITHUB_REF_NAME" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Fetch verified IntelliJ IDEA 2023.1 SDK
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl --fail --location --retry 3 -o idea.tar.gz https://download.jetbrains.com/idea/ideaIC-2023.1.tar.gz
+          echo 'e6fe45c9df8e763ee3278444b5fb1003910c436752e83221e0303a62c5e81eaa  idea.tar.gz' | sha256sum -c -
+          mkdir idea
+          tar -xzf idea.tar.gz --strip-components=1 -C idea --wildcards '*/lib/*.jar'
+      - name: Build, test and verify ZIP
+        env:
+          VERSION: ${{ steps.tag.outputs.version }}
+          CHANNEL: ${{ steps.tag.outputs.channel }}
+        run: |
+          bash build.sh "$RUNNER_TEMP/idea" "$VERSION"
+          javac -cp build/classes -d build/check Check.java
+          java -cp build/classes:build/check reader.Check
+          bash publish.sh "$CHANNEL" "$VERSION" --check
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHANNEL: ${{ steps.tag.outputs.channel }}
+        run: |
+          flags=()
+          if [[ "$CHANNEL" == beta ]]; then flags+=(--prerelease); fi
+          gh release create "$GITHUB_REF_NAME" SourceReader.zip --verify-tag --generate-notes --title "SourceReader $GITHUB_REF_NAME" "${flags[@]}"
+      - name: Submit update to JetBrains Marketplace
+        env:
+          PUBLISH_TOKEN: ${{ secrets.PUBLISH_TOKEN }}
+          VERSION: ${{ steps.tag.outputs.version }}
+          CHANNEL: ${{ steps.tag.outputs.channel }}
+        run: bash publish.sh "$CHANNEL" "$VERSION"
